@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BBQ Heaven</title>
+<title>Smokora BBQ</title>
 
-<!-- GOOGLE FONT -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -87,14 +86,15 @@ nav a:hover{
 
 .btn{
     margin-top:25px;
-    padding:12px 30px;
+    padding:14px 34px;
     border:none;
-    background:#ff4d00;
+    background:linear-gradient(135deg,#ff4d00,#ff7a18);
     color:white;
     font-size:16px;
-    border-radius:30px;
+    border-radius:50px;
     cursor:pointer;
     transition:0.3s;
+    box-shadow:0 10px 20px rgba(255,77,0,0.3);
 }
 
 .btn:hover{
@@ -137,10 +137,10 @@ h2{
 
 .card{
     background:white;
-    border-radius:15px;
+    border-radius:18px;
     overflow:hidden;
-    box-shadow:0 10px 25px rgba(0,0,0,0.1);
-    transition:0.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:0.4s;
 }
 
 .card:hover{
@@ -155,6 +155,21 @@ h2{
 
 .card-content{
     padding:15px;
+}
+
+.card-content h3{
+    margin-bottom:5px;
+}
+
+.card-content p{
+    color:#666;
+    font-size:14px;
+}
+
+.card-content strong{
+    display:block;
+    margin-top:10px;
+    color:#ff4d00;
 }
 
 /* TESTIMONIALS */
@@ -217,7 +232,7 @@ h2{
 
 <!-- NAV -->
 <nav id="navbar">
-    <h2>BBQ Heaven</h2>
+    <h2>Smokora BBQ</h2>
     <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
@@ -228,8 +243,8 @@ h2{
 
 <!-- HERO -->
 <div class="hero" id="home">
-    <h1>Smoky BBQ Heaven</h1>
-    <p>Where Taste Meets Fire & Flavor</p>
+    <h1>Smokora BBQ</h1>
+    <p>Flame-Grilled Perfection, Served Fresh Daily</p>
     <button class="btn" onclick="document.getElementById('menu').scrollIntoView()">Explore Menu</button>
 </div>
 
@@ -237,38 +252,61 @@ h2{
 <section class="about" id="about">
     <h2>About Us</h2>
     <p>
-        We are a premium BBQ restaurant serving freshly grilled meals with rich smoky flavor,
-        crafted for food lovers who want real taste and quality.
+        Smokora BBQ delivers premium flame-grilled meals with bold smoky flavors and fresh ingredients.
+        A modern BBQ experience built for real food lovers.
     </p>
 </section>
 
 <!-- MENU -->
 <section id="menu">
-    <h2>Our Special Menu</h2>
+    <h2>Our Signature Menu</h2>
 
     <div class="menu-grid">
 
         <div class="card">
             <img src="https://images.unsplash.com/photo-1558030006-450675393462">
             <div class="card-content">
-                <h3>Grilled Chicken</h3>
-                <p>Juicy and perfectly smoked chicken.</p>
+                <h3>Smoky Grilled Chicken</h3>
+                <p>Marinated 24h with BBQ spices</p>
+                <strong>$8.99</strong>
             </div>
         </div>
 
         <div class="card">
             <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e">
             <div class="card-content">
-                <h3>Beef Steak</h3>
-                <p>Premium steak cooked to perfection.</p>
+                <h3>Prime Beef Steak</h3>
+                <p>Juicy steak grilled to perfection</p>
+                <strong>$14.99</strong>
+            </div>
+        </div>
+
+       
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947">
+            <div class="card-content">
+                <h3>Grilled Lamb Chops</h3>
+                <p>Herb-seasoned premium lamb</p>
+                <strong>$16.00</strong>
             </div>
         </div>
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1604908177225-1f1a8b4f8b2d">
+            <img src="https://images.unsplash.com/photo-1606756790138-261d2b21cd75">
             <div class="card-content">
-                <h3>BBQ Ribs</h3>
-                <p>Smoky ribs with signature sauce.</p>
+                <h3>BBQ Burger</h3>
+                <p>Smoked beef burger with cheese</p>
+                <strong>$7.50</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+            <div class="card-content">
+                <h3>Smoked Wings</h3>
+                <p>Crispy wings with BBQ sauce</p>
+                <strong>$6.99</strong>
             </div>
         </div>
 
@@ -279,7 +317,7 @@ h2{
 <section class="testimonials">
     <h2>What Customers Say</h2>
     <div class="testimonial-box">
-        “Absolutely amazing food and atmosphere. Best BBQ in town!” ⭐⭐⭐⭐⭐
+        “Absolutely amazing BBQ experience with rich smoky flavor!” ⭐⭐⭐⭐⭐
     </div>
 </section>
 
@@ -292,8 +330,8 @@ h2{
 <script>
 // navbar scroll effect
 window.addEventListener("scroll", function(){
-    let nav = document.getElementById("navbar");
-    nav.classList.toggle("scrolled", window.scrollY > 50);
+    document.getElementById("navbar")
+    .classList.toggle("scrolled", window.scrollY > 50);
 });
 
 // scroll animation
@@ -309,8 +347,8 @@ window.addEventListener("scroll", () => {
 
 // whatsapp
 function openWhatsApp(){
-    let phone = "2012";
-    let msg = "Hello, I want to order from BBQ Heaven";
+    let phone = "201";
+    let msg = "Hello, I want to order from Smokora BBQ";
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 </script>
