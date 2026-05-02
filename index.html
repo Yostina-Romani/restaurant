@@ -17,7 +17,7 @@
     scroll-behavior:smooth;
 }
 
-/* NAVBAR */
+/* NAV */
 nav{
     position:fixed;
     width:100%;
@@ -27,8 +27,8 @@ nav{
     justify-content:space-between;
     align-items:center;
     padding:15px 50px;
-    transition:0.4s;
     z-index:1000;
+    transition:0.4s;
 }
 
 nav.scrolled{
@@ -38,7 +38,6 @@ nav.scrolled{
 
 nav h2{
     color:#ff4d00;
-    font-weight:700;
 }
 
 nav ul{
@@ -50,12 +49,17 @@ nav ul{
 nav a{
     color:white;
     text-decoration:none;
-    font-size:14px;
-    transition:0.3s;
 }
 
 nav a:hover{
     color:#ff4d00;
+}
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
 }
 
 /* HERO */
@@ -70,54 +74,31 @@ nav a:hover{
     align-items:center;
     text-align:center;
     color:white;
-    padding:0 20px;
+    padding:20px;
 }
 
 .hero h1{
-    font-size:70px;
-    animation:fadeDown 1s ease;
+    font-size:65px;
 }
 
 .hero p{
     margin-top:10px;
     font-size:18px;
-    opacity:0.9;
 }
 
 .btn{
-    margin-top:25px;
-    padding:14px 34px;
+    margin-top:20px;
+    padding:14px 32px;
     border:none;
+    border-radius:50px;
     background:linear-gradient(135deg,#ff4d00,#ff7a18);
     color:white;
-    font-size:16px;
-    border-radius:50px;
     cursor:pointer;
-    transition:0.3s;
-    box-shadow:0 10px 20px rgba(255,77,0,0.3);
-}
-
-.btn:hover{
-    transform:scale(1.05);
 }
 
 /* SECTIONS */
 section{
     padding:100px 10%;
-    opacity:0;
-    transform:translateY(40px);
-    transition:1s;
-}
-
-section.show{
-    opacity:1;
-    transform:translateY(0);
-}
-
-h2{
-    text-align:center;
-    font-size:32px;
-    margin-bottom:40px;
 }
 
 /* ABOUT */
@@ -137,10 +118,10 @@ h2{
 
 .card{
     background:white;
-    border-radius:18px;
+    border-radius:15px;
     overflow:hidden;
-    box-shadow:0 10px 30px rgba(0,0,0,0.08);
-    transition:0.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.3s;
 }
 
 .card:hover{
@@ -157,39 +138,16 @@ h2{
     padding:15px;
 }
 
-.card-content h3{
-    margin-bottom:5px;
-}
-
 .card-content p{
     color:#666;
     font-size:14px;
 }
 
 .card-content strong{
-    display:block;
-    margin-top:10px;
     color:#ff4d00;
 }
 
-/* TESTIMONIALS */
-.testimonials{
-    background:#f7f7f7;
-}
-
-.testimonial-box{
-    text-align:center;
-    max-width:600px;
-    margin:auto;
-    font-style:italic;
-    color:#444;
-}
-
 /* CONTACT */
-.contact{
-    text-align:center;
-}
-
 .whatsapp{
     background:#25D366;
     padding:14px 30px;
@@ -197,32 +155,41 @@ h2{
     color:white;
     border-radius:30px;
     cursor:pointer;
-    font-size:16px;
-    transition:0.3s;
-}
-
-.whatsapp:hover{
-    transform:scale(1.05);
-}
-
-/* ANIMATIONS */
-@keyframes fadeDown{
-    from{opacity:0; transform:translateY(-30px);}
-    to{opacity:1; transform:translateY(0);}
 }
 
 /* RESPONSIVE */
 @media(max-width:768px){
+
     nav{
         padding:15px 20px;
     }
 
+    .menu-toggle{
+        display:block;
+    }
+
     nav ul{
+        position:absolute;
+        top:60px;
+        right:0;
+        background:#111;
+        flex-direction:column;
+        width:200px;
         display:none;
+        padding:10px;
+        border-radius:10px;
+    }
+
+    nav ul.show{
+        display:flex;
     }
 
     .hero h1{
-        font-size:40px;
+        font-size:38px;
+    }
+
+    section{
+        padding:70px 20px;
     }
 }
 </style>
@@ -233,7 +200,9 @@ h2{
 <!-- NAV -->
 <nav id="navbar">
     <h2>Smokora BBQ</h2>
-    <ul>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul id="navLinks">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#menu">Menu</a></li>
@@ -244,30 +213,27 @@ h2{
 <!-- HERO -->
 <div class="hero" id="home">
     <h1>Smokora BBQ</h1>
-    <p>Flame-Grilled Perfection, Served Fresh Daily</p>
+    <p>Flame-Grilled Perfection</p>
     <button class="btn" onclick="document.getElementById('menu').scrollIntoView()">Explore Menu</button>
 </div>
 
 <!-- ABOUT -->
 <section class="about" id="about">
     <h2>About Us</h2>
-    <p>
-        Smokora BBQ delivers premium flame-grilled meals with bold smoky flavors and fresh ingredients.
-        A modern BBQ experience built for real food lovers.
-    </p>
+    <p>Premium BBQ restaurant serving smoky, juicy, freshly grilled meals made with passion.</p>
 </section>
 
 <!-- MENU -->
 <section id="menu">
-    <h2>Our Signature Menu</h2>
+    <h2 style="text-align:center; margin-bottom:40px;">Our Full Menu</h2>
 
     <div class="menu-grid">
 
         <div class="card">
             <img src="https://images.unsplash.com/photo-1558030006-450675393462">
             <div class="card-content">
-                <h3>Smoky Grilled Chicken</h3>
-                <p>Marinated 24h with BBQ spices</p>
+                <h3>Grilled Chicken</h3>
+                <p>Juicy smoky chicken</p>
                 <strong>$8.99</strong>
             </div>
         </div>
@@ -275,29 +241,9 @@ h2{
         <div class="card">
             <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e">
             <div class="card-content">
-                <h3>Prime Beef Steak</h3>
-                <p>Juicy steak grilled to perfection</p>
+                <h3>Beef Steak</h3>
+                <p>Premium grilled steak</p>
                 <strong>$14.99</strong>
-            </div>
-        </div>
-
-       
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1544025162-d76694265947">
-            <div class="card-content">
-                <h3>Grilled Lamb Chops</h3>
-                <p>Herb-seasoned premium lamb</p>
-                <strong>$16.00</strong>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1606756790138-261d2b21cd75">
-            <div class="card-content">
-                <h3>BBQ Burger</h3>
-                <p>Smoked beef burger with cheese</p>
-                <strong>$7.50</strong>
             </div>
         </div>
 
@@ -305,52 +251,73 @@ h2{
             <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
             <div class="card-content">
                 <h3>Smoked Wings</h3>
-                <p>Crispy wings with BBQ sauce</p>
+                <p>Crispy BBQ wings</p>
                 <strong>$6.99</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1606756790138-261d2b21cd75">
+            <div class="card-content">
+                <h3>BBQ Burger</h3>
+                <p>Cheesy smoky burger</p>
+                <strong>$7.50</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38">
+            <div class="card-content">
+                <h3>Lamb Chops</h3>
+                <p>Herb grilled lamb</p>
+                <strong>$16.00</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1553163147-622ab57be1c7">
+            <div class="card-content">
+                <h3>BBQ Pizza</h3>
+                <p>Smoky BBQ pizza</p>
+                <strong>$9.99</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb92">
+            <div class="card-content">
+                <h3>Grilled Salmon</h3>
+                <p>Healthy BBQ fish</p>
+                <strong>$13.50</strong>
             </div>
         </div>
 
     </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testimonials">
-    <h2>What Customers Say</h2>
-    <div class="testimonial-box">
-        “Absolutely amazing BBQ experience with rich smoky flavor!” ⭐⭐⭐⭐⭐
-    </div>
-</section>
-
 <!-- CONTACT -->
-<section class="contact" id="contact">
+<section id="contact" style="text-align:center;">
     <h2>Contact Us</h2>
-    <button class="whatsapp" onclick="openWhatsApp()">Chat on WhatsApp</button>
+    <button class="whatsapp" onclick="openWhatsApp()">Order on WhatsApp</button>
 </section>
 
 <script>
-// navbar scroll effect
+
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
 window.addEventListener("scroll", function(){
     document.getElementById("navbar")
     .classList.toggle("scrolled", window.scrollY > 50);
 });
 
-// scroll animation
-const sections = document.querySelectorAll("section");
-
-window.addEventListener("scroll", () => {
-    sections.forEach(sec => {
-        if(sec.getBoundingClientRect().top < window.innerHeight - 100){
-            sec.classList.add("show");
-        }
-    });
-});
-
-// whatsapp
 function openWhatsApp(){
-    let phone = "201";
+    let phone = "201234567890";
     let msg = "Hello, I want to order from Smokora BBQ";
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
 }
+
 </script>
 
 </body>
